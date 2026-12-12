@@ -22,12 +22,17 @@ public class TransferService {
 
     @Transactional
     public void transfer(Long fromId, Long toId, BigDecimal amount) {
-        if (amount.compareTo(properties.getLargeTransferThreshold()) > 0) {
-            System.out.println("!!! ВНИМАНИЕ: Крупный перевод на сумму " + amount + " (порог: " + properties.getLargeTransferThreshold() + ")");
+    	BigDecimal threshold = properties.getLargeTransferThreshold();
+        if (threshold != null && amount.compareTo(threshold) > 0) {
+            System.out.println("!!! ВНИМАНИЕ: Крупный перевод на сумму " + amount + " (порог: " + threshold + ")");
         }
 
         Account from = accountRepository.findById(fromId).orElseThrow(() -> new RuntimeException("Account not found"));
         Account to = accountRepository.findById(toId).orElseThrow(() -> new RuntimeException("Account not found"));
+        
+        if (from.getBalance().compareTo(amount) < 0) {
+            throw new RuntimeException("Insufficient funds");
+        }
         
         from.setBalance(from.getBalance().subtract(amount));
         to.setBalance(to.getBalance().add(amount));

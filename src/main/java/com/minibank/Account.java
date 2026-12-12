@@ -33,6 +33,8 @@ public class Account {
     public Client getClient() { return client; }
     public String getAccountNumber() { return accountNumber; }
     public BigDecimal getBalance() { return balance; }
+    public void setClient(Client client) { this.client = client; }
+    public void setAccountNumber(String accountNumber) { this.accountNumber = accountNumber; }
     public void setBalance(BigDecimal balance) { this.balance = balance; }
     
     @Override

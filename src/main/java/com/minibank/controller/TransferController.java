@@ -17,9 +17,9 @@ public class TransferController {
 
     @PostMapping
     public ResponseEntity<String> transfer(@RequestBody TransferRequest request) {
-        if (request.amount == null || request.amount.compareTo(BigDecimal.ZERO) <= 0) {
-            return ResponseEntity.badRequest().body("Amount must be greater than zero");
-        }
+    	if (request.amount == null || request.amount.signum() <= 0) {
+    	    return ResponseEntity.badRequest().body("Amount must be greater than zero");
+    	}
         try {
             transferService.transfer(request.fromAccountId, request.toAccountId, request.amount);
             return ResponseEntity.ok("Transfer successful");
